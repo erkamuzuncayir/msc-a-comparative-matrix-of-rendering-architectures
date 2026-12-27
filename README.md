@@ -1,10 +1,16 @@
 # A Comparative Matrix of Rendering Architectures: Evaluating OOP and DOP across Traditional and Bindless GPU Pipelines
 
+<p align="center">
+  <img src="docs/media/thumbnail.webp" alt="A Comparative Matrix of Rendering Architectures" width="720">
+</p>
+
 > **MSc Dissertation Research Project**
 > 
 > *Department of Computer Science and Technology, University of Hull*
-> 
+>
 > [Read the full dissertation (PDF)](docs/MSc-Dissertation-A-Comparative-Matrix-of-Rendering-Architectures.pdf)
+> 
+> A short, less formal write-up of this project — key findings and analysis in blog-post form — is available at [the blog post on my website](https://erkam.uzuncayir.dev/#blog/msc-a-comparative-matrix-of-rendering-architectures).
 
 | Metadata | Details |
 | :--- | :--- |
@@ -14,11 +20,13 @@
 | **Institution** | University of Hull |
 | **Duration** | June - September 2026 |
 
+
+
 ---
 
 ## 1. Project Overview
 
-This research project implements a custom, high-performance Vulkan 1.3 benchmarking engine designed to isolate, quantify, and evaluate the performance intersections between host CPU architectural paradigms and device GPU rendering pipelines:
+This repository accompanies an MSc dissertation in Computer Science for Games Programming at the University of Hull. It implements a custom, high-performance Vulkan 1.3 benchmarking engine designed to isolate, quantify, and evaluate the performance intersections between host CPU architectural paradigms and device GPU rendering pipelines:
 
 1. **Host CPU Data Paradigms:**
    - **Object-Oriented Programming (OOP):** Pointer-linked, heap-allocated polymorphic entity graphs with virtual table dispatching and dynamic runtime allocations (`std::unique_ptr` / `new`/`delete`).
@@ -48,8 +56,19 @@ All eight pipeline configurations are evaluated across **six entity scales** (1k
 - **`Dynamic` (`3`)**: Continuous per-frame entity churn (spawn/despawn) and material property mutations stressing memory allocators and dynamic cache locality.
 
 ---
+## 2. Project Showcase
 
-## 2. System Requirements
+The engine in action. Screenshots and video captures of the benchmark engine running under different workload presets — the full empirical charts and analysis are in the [dissertation PDF](docs/MSc-Dissertation-A-Comparative-Matrix-of-Rendering-Architectures.pdf) (Chapter 5).
+
+**Mixed AAA workload** — balanced production preset (entity churn + material mutation + heavy geometry):
+
+[![Engine running under the Mixed AAA workload preset](docs/media/mixed-aaa-screenshot.webp)](docs/media/mixed-aaa-run.mp4)
+
+**CPU Stress preset** — extreme entity churn (allocation/deallocation pressure on the host):
+
+[![Engine running under the CPU Stress preset](docs/media/cpu-stress-screenshot.webp)](docs/media/cpu-stress-run.mp4)
+
+## 3. System Requirements
 
 - **Graphics Hardware:** Vulkan 1.3 capable GPU supporting:
   - Buffer Device Address (`VK_KHR_buffer_device_address`)
@@ -68,7 +87,7 @@ All eight pipeline configurations are evaluated across **six entity scales** (1k
 
 ---
 
-## 3. Repository Directory Structure
+## 4. Repository Directory Structure
 
 ```
 ├── assets/
@@ -79,6 +98,7 @@ All eight pipeline configurations are evaluated across **six entity scales** (1k
 │   │   ├── nsight_profiles/      # NVIDIA Nsight Graphics GPU trace exports
 │   │   ├── vtune_profiles/       # Intel VTune microarchitectural profiling reports
 │   │   └── run_*/                # Timestamped multi-scale matrix benchmark runs
+│   ├── media/                    # Engine capture screenshots & videos
 │   ├── MSc-Dissertation-         # Dissertation Publication
 │   │   A-Comparative-Matrix-of-
 │   │   Rendering-Architectures.pdf
@@ -105,7 +125,7 @@ All eight pipeline configurations are evaluated across **six entity scales** (1k
 
 ---
 
-## 4. Building the Engine
+## 5. Building the Engine
 
 The 2x2 architectural permutations are configured via standard CMake presets defined in `CMakePresets.json`.
 
@@ -134,7 +154,7 @@ cmake --build --preset Release-GCC-Linux-OOP-Traditional -j$(nproc)
 
 ---
 
-## 5. Running the Engine Interactively
+## 6. Running the Engine Interactively
 
 Executables are placed in `build/<Preset-Name>/DissertationProject`.
 
@@ -159,7 +179,7 @@ When launched with UI enabled (default), press `F1` or `` ` `` (grave accent) to
 
 ---
 
-## 6. Automated Benchmark Suite (`scripts/run_matrix_benchmark.py`)
+## 7. Automated Benchmark Suite (`scripts/run_matrix_benchmark.py`)
 
 The benchmark suite provides a fully automated test runner that systematically iterates through the matrix configurations across all target entity scales and presets.
 
@@ -248,7 +268,7 @@ The canonical matrix template resides at `scripts/main-performance-table.csv`:
 
 ---
 
-## 7. Microarchitectural & Hardware Profiling Suites
+## 8. Microarchitectural & Hardware Profiling Suites
 
 ### Intel VTune Profiling (`scripts/run_vtune_matrix_experiments.py`)
 Collects hardware performance counters (L1D/L2 hit rates, execution stalls, memory bandwidth, instructions per cycle):
@@ -283,7 +303,7 @@ python3 scripts/run_nsight_matrix_experiments.py --run all
 
 ---
 
-## 8. Third-Party Libraries and Asset Attributions
+## 9. Third-Party Libraries and Asset Attributions
 
 In accordance with academic integrity guidelines, the external open-source libraries and public domain assets utilised in this study are formally acknowledged:
 
