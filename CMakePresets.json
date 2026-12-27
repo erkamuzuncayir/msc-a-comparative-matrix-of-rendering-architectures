@@ -1,0 +1,365 @@
+{
+  "version": 3,
+  "cmakeMinimumRequired": {
+    "major": 3,
+    "minor": 24,
+    "patch": 0
+  },
+  "configurePresets": [
+    {
+      "name": "windows-base",
+      "hidden": true,
+      "generator": "Ninja",
+      "binaryDir": "${sourceDir}/build/${presetName}",
+      "installDir": "${sourceDir}/install/${presetName}",
+      "condition": {
+        "type": "equals",
+        "lhs": "${hostSystemName}",
+        "rhs": "Windows"
+      },
+      "cacheVariables": {
+        "CMAKE_EXPORT_COMPILE_COMMANDS": "ON"
+      }
+    },
+    {
+      "name": "linux-base",
+      "hidden": true,
+      "generator": "Ninja",
+      "binaryDir": "${sourceDir}/build/${presetName}",
+      "installDir": "${sourceDir}/install/${presetName}",
+      "condition": {
+        "type": "equals",
+        "lhs": "${hostSystemName}",
+        "rhs": "Linux"
+      },
+      "cacheVariables": {
+        "CMAKE_EXPORT_COMPILE_COMMANDS": "ON"
+      }
+    },
+    {
+      "name": "clang-base-windows",
+      "hidden": true,
+      "inherits": "windows-base",
+      "cacheVariables": {
+        "CMAKE_C_COMPILER": "clang-cl.exe",
+        "CMAKE_CXX_COMPILER": "clang-cl.exe",
+        "CMAKE_LINKER": "lld-link.exe"
+      },
+      "environment": {
+        "CC": "clang-cl.exe",
+        "CXX": "clang-cl.exe"
+      }
+    },
+    {
+      "name": "clang-base-linux",
+      "hidden": true,
+      "inherits": "linux-base",
+      "cacheVariables": {
+        "CMAKE_C_COMPILER": "clang",
+        "CMAKE_CXX_COMPILER": "clang++"
+      },
+      "environment": {
+        "CC": "clang",
+        "CXX": "clang++"
+      }
+    },
+    {
+      "name": "gcc-base",
+      "hidden": true,
+      "inherits": "linux-base",
+      "cacheVariables": {
+        "CMAKE_C_COMPILER": "gcc",
+        "CMAKE_CXX_COMPILER": "g++"
+      },
+      "environment": {
+        "CC": "gcc",
+        "CXX": "g++"
+      }
+    },
+    {
+      "name": "msvc-base",
+      "hidden": true,
+      "inherits": "windows-base",
+      "cacheVariables": {
+        "CMAKE_C_COMPILER": "cl.exe",
+        "CMAKE_CXX_COMPILER": "cl.exe"
+      }
+    },
+    {
+      "name": "oop-traditional-base",
+      "hidden": true,
+      "cacheVariables": {
+        "DP_CPU_ARCHITECTURE": "OOP",
+        "DP_GPU_ARCHITECTURE": "TRADITIONAL"
+      }
+    },
+    {
+      "name": "oop-bindless-base",
+      "hidden": true,
+      "cacheVariables": {
+        "DP_CPU_ARCHITECTURE": "OOP",
+        "DP_GPU_ARCHITECTURE": "BINDLESS"
+      }
+    },
+    {
+      "name": "dop-traditional-base",
+      "hidden": true,
+      "cacheVariables": {
+        "DP_CPU_ARCHITECTURE": "DOP",
+        "DP_GPU_ARCHITECTURE": "TRADITIONAL"
+      }
+    },
+    {
+      "name": "dop-bindless-base",
+      "hidden": true,
+      "cacheVariables": {
+        "DP_CPU_ARCHITECTURE": "DOP",
+        "DP_GPU_ARCHITECTURE": "BINDLESS"
+      }
+    },
+    {
+      "name": "Debug-Clang-Linux-OOP-Traditional",
+      "displayName": "Debug Clang OOP Traditional (Linux)",
+      "inherits": ["clang-base-linux", "oop-traditional-base"],
+      "cacheVariables": { "CMAKE_BUILD_TYPE": "Debug" }
+    },
+    {
+      "name": "Debug-Clang-Linux-OOP-Bindless",
+      "displayName": "Debug Clang OOP Bindless (Linux)",
+      "inherits": ["clang-base-linux", "oop-bindless-base"],
+      "cacheVariables": { "CMAKE_BUILD_TYPE": "Debug" }
+    },
+    {
+      "name": "Debug-Clang-Linux-DOP-Traditional",
+      "displayName": "Debug Clang DOP Traditional (Linux)",
+      "inherits": ["clang-base-linux", "dop-traditional-base"],
+      "cacheVariables": { "CMAKE_BUILD_TYPE": "Debug" }
+    },
+    {
+      "name": "Debug-Clang-Linux-DOP-Bindless",
+      "displayName": "Debug Clang DOP Bindless (Linux)",
+      "inherits": ["clang-base-linux", "dop-bindless-base"],
+      "cacheVariables": { "CMAKE_BUILD_TYPE": "Debug" }
+    },
+    {
+      "name": "Release-Clang-Linux-OOP-Traditional",
+      "displayName": "Release Clang OOP Traditional (Linux)",
+      "inherits": ["clang-base-linux", "oop-traditional-base"],
+      "cacheVariables": { "CMAKE_BUILD_TYPE": "RelWithDebInfo" }
+    },
+    {
+      "name": "Release-Clang-Linux-OOP-Bindless",
+      "displayName": "Release Clang OOP Bindless (Linux)",
+      "inherits": ["clang-base-linux", "oop-bindless-base"],
+      "cacheVariables": { "CMAKE_BUILD_TYPE": "RelWithDebInfo" }
+    },
+    {
+      "name": "Release-Clang-Linux-DOP-Traditional",
+      "displayName": "Release Clang DOP Traditional (Linux)",
+      "inherits": ["clang-base-linux", "dop-traditional-base"],
+      "cacheVariables": { "CMAKE_BUILD_TYPE": "RelWithDebInfo" }
+    },
+    {
+      "name": "Release-Clang-Linux-DOP-Bindless",
+      "displayName": "Release Clang DOP Bindless (Linux)",
+      "inherits": ["clang-base-linux", "dop-bindless-base"],
+      "cacheVariables": { "CMAKE_BUILD_TYPE": "RelWithDebInfo" }
+    },
+    {
+      "name": "Debug-GCC-Linux-OOP-Traditional",
+      "displayName": "Debug GCC OOP Traditional (Linux)",
+      "inherits": ["gcc-base", "oop-traditional-base"],
+      "cacheVariables": { "CMAKE_BUILD_TYPE": "Debug" }
+    },
+    {
+      "name": "Debug-GCC-Linux-OOP-Bindless",
+      "displayName": "Debug GCC OOP Bindless (Linux)",
+      "inherits": ["gcc-base", "oop-bindless-base"],
+      "cacheVariables": { "CMAKE_BUILD_TYPE": "Debug" }
+    },
+    {
+      "name": "Debug-GCC-Linux-DOP-Traditional",
+      "displayName": "Debug GCC DOP Traditional (Linux)",
+      "inherits": ["gcc-base", "dop-traditional-base"],
+      "cacheVariables": { "CMAKE_BUILD_TYPE": "Debug" }
+    },
+    {
+      "name": "Debug-GCC-Linux-DOP-Bindless",
+      "displayName": "Debug GCC DOP Bindless (Linux)",
+      "inherits": ["gcc-base", "dop-bindless-base"],
+      "cacheVariables": { "CMAKE_BUILD_TYPE": "Debug" }
+    },
+    {
+      "name": "Release-GCC-Linux-OOP-Traditional",
+      "displayName": "Release GCC OOP Traditional (Linux)",
+      "inherits": ["gcc-base", "oop-traditional-base"],
+      "cacheVariables": { "CMAKE_BUILD_TYPE": "RelWithDebInfo" }
+    },
+    {
+      "name": "Release-GCC-Linux-OOP-Bindless",
+      "displayName": "Release GCC OOP Bindless (Linux)",
+      "inherits": ["gcc-base", "oop-bindless-base"],
+      "cacheVariables": { "CMAKE_BUILD_TYPE": "RelWithDebInfo" }
+    },
+    {
+      "name": "Release-GCC-Linux-DOP-Traditional",
+      "displayName": "Release GCC DOP Traditional (Linux)",
+      "inherits": ["gcc-base", "dop-traditional-base"],
+      "cacheVariables": { "CMAKE_BUILD_TYPE": "RelWithDebInfo" }
+    },
+    {
+      "name": "Release-GCC-Linux-DOP-Bindless",
+      "displayName": "Release GCC DOP Bindless (Linux)",
+      "inherits": ["gcc-base", "dop-bindless-base"],
+      "cacheVariables": { "CMAKE_BUILD_TYPE": "RelWithDebInfo" }
+    },
+    {
+      "name": "Release-Clang-Windows-OOP-Traditional",
+      "displayName": "Release Clang OOP Traditional (Windows)",
+      "inherits": ["clang-base-windows", "oop-traditional-base"],
+      "cacheVariables": { "CMAKE_BUILD_TYPE": "RelWithDebInfo" }
+    },
+    {
+      "name": "Release-Clang-Windows-OOP-Bindless",
+      "displayName": "Release Clang OOP Bindless (Windows)",
+      "inherits": ["clang-base-windows", "oop-bindless-base"],
+      "cacheVariables": { "CMAKE_BUILD_TYPE": "RelWithDebInfo" }
+    },
+    {
+      "name": "Release-Clang-Windows-DOP-Traditional",
+      "displayName": "Release Clang DOP Traditional (Windows)",
+      "inherits": ["clang-base-windows", "dop-traditional-base"],
+      "cacheVariables": { "CMAKE_BUILD_TYPE": "RelWithDebInfo" }
+    },
+    {
+      "name": "Release-Clang-Windows-DOP-Bindless",
+      "displayName": "Release Clang DOP Bindless (Windows)",
+      "inherits": ["clang-base-windows", "dop-bindless-base"],
+      "cacheVariables": { "CMAKE_BUILD_TYPE": "RelWithDebInfo" }
+    },
+    {
+      "name": "Release-MSVC-OOP-Traditional",
+      "displayName": "Release MSVC OOP Traditional",
+      "inherits": ["msvc-base", "oop-traditional-base"],
+      "cacheVariables": { "CMAKE_BUILD_TYPE": "RelWithDebInfo" }
+    },
+    {
+      "name": "Release-MSVC-OOP-Bindless",
+      "displayName": "Release MSVC OOP Bindless",
+      "inherits": ["msvc-base", "oop-bindless-base"],
+      "cacheVariables": { "CMAKE_BUILD_TYPE": "RelWithDebInfo" }
+    },
+    {
+      "name": "Release-MSVC-DOP-Traditional",
+      "displayName": "Release MSVC DOP Traditional",
+      "inherits": ["msvc-base", "dop-traditional-base"],
+      "cacheVariables": { "CMAKE_BUILD_TYPE": "RelWithDebInfo" }
+    },
+    {
+      "name": "Release-MSVC-DOP-Bindless",
+      "displayName": "Release MSVC DOP Bindless",
+      "inherits": ["msvc-base", "dop-bindless-base"],
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "RelWithDebInfo"
+      }
+    }
+  ],
+  "buildPresets": [
+    {
+      "name": "Release-GCC-Linux-OOP-Traditional",
+      "configurePreset": "Release-GCC-Linux-OOP-Traditional"
+    },
+    {
+      "name": "Release-GCC-Linux-OOP-Bindless",
+      "configurePreset": "Release-GCC-Linux-OOP-Bindless"
+    },
+    {
+      "name": "Release-GCC-Linux-DOP-Traditional",
+      "configurePreset": "Release-GCC-Linux-DOP-Traditional"
+    },
+    {
+      "name": "Release-GCC-Linux-DOP-Bindless",
+      "configurePreset": "Release-GCC-Linux-DOP-Bindless"
+    },
+    {
+      "name": "Release-Clang-Linux-OOP-Traditional",
+      "configurePreset": "Release-Clang-Linux-OOP-Traditional"
+    },
+    {
+      "name": "Release-Clang-Linux-OOP-Bindless",
+      "configurePreset": "Release-Clang-Linux-OOP-Bindless"
+    },
+    {
+      "name": "Release-Clang-Linux-DOP-Traditional",
+      "configurePreset": "Release-Clang-Linux-DOP-Traditional"
+    },
+    {
+      "name": "Release-Clang-Linux-DOP-Bindless",
+      "configurePreset": "Release-Clang-Linux-DOP-Bindless"
+    },
+    {
+      "name": "Debug-GCC-Linux-OOP-Traditional",
+      "configurePreset": "Debug-GCC-Linux-OOP-Traditional"
+    },
+    {
+      "name": "Debug-GCC-Linux-OOP-Bindless",
+      "configurePreset": "Debug-GCC-Linux-OOP-Bindless"
+    },
+    {
+      "name": "Debug-GCC-Linux-DOP-Traditional",
+      "configurePreset": "Debug-GCC-Linux-DOP-Traditional"
+    },
+    {
+      "name": "Debug-GCC-Linux-DOP-Bindless",
+      "configurePreset": "Debug-GCC-Linux-DOP-Bindless"
+    },
+    {
+      "name": "Debug-Clang-Linux-OOP-Traditional",
+      "configurePreset": "Debug-Clang-Linux-OOP-Traditional"
+    },
+    {
+      "name": "Debug-Clang-Linux-OOP-Bindless",
+      "configurePreset": "Debug-Clang-Linux-OOP-Bindless"
+    },
+    {
+      "name": "Debug-Clang-Linux-DOP-Traditional",
+      "configurePreset": "Debug-Clang-Linux-DOP-Traditional"
+    },
+    {
+      "name": "Debug-Clang-Linux-DOP-Bindless",
+      "configurePreset": "Debug-Clang-Linux-DOP-Bindless"
+    },
+    {
+      "name": "Release-Clang-Windows-OOP-Traditional",
+      "configurePreset": "Release-Clang-Windows-OOP-Traditional"
+    },
+    {
+      "name": "Release-Clang-Windows-OOP-Bindless",
+      "configurePreset": "Release-Clang-Windows-OOP-Bindless"
+    },
+    {
+      "name": "Release-Clang-Windows-DOP-Traditional",
+      "configurePreset": "Release-Clang-Windows-DOP-Traditional"
+    },
+    {
+      "name": "Release-Clang-Windows-DOP-Bindless",
+      "configurePreset": "Release-Clang-Windows-DOP-Bindless"
+    },
+    {
+      "name": "Release-MSVC-OOP-Traditional",
+      "configurePreset": "Release-MSVC-OOP-Traditional"
+    },
+    {
+      "name": "Release-MSVC-OOP-Bindless",
+      "configurePreset": "Release-MSVC-OOP-Bindless"
+    },
+    {
+      "name": "Release-MSVC-DOP-Traditional",
+      "configurePreset": "Release-MSVC-DOP-Traditional"
+    },
+    {
+      "name": "Release-MSVC-DOP-Bindless",
+      "configurePreset": "Release-MSVC-DOP-Bindless"
+    }
+  ]
+}

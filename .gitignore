@@ -1,0 +1,68 @@
+# Prerequisites
+*.d
+
+# Compiled Object files
+*.slo
+*.lo
+*.o
+
+# Precompiled Headers
+*.gch
+*.pch
+
+# Linker files
+*.ilk
+
+# Debugger Files
+*.pdb
+
+# Compiled Dynamic libraries
+*.so
+*.dylib
+*.dll
+
+# Fortran module files
+*.mod
+*.smod
+
+# Compiled Static libraries
+*.lai
+*.la
+*.a
+*.lib
+
+# Executables
+*.exe
+*.out
+*.app
+
+# debug information files
+*.dwo
+
+# Visual Studio
+.vs
+
+# CMake build directory
+/build/
+/bin/
+/CMakeFiles/
+/CMakeCache.txt
+/*.cmake
+/out
+.deps
+
+# CLion
+.idea
+
+# Benchmark
+benchmark_results
+imgui.ini
+
+# Logs
+*.log
+engine.log
+logs/
+
+# Clang tools
+.clang-format
+.clang-tidy
